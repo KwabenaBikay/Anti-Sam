@@ -1,0 +1,5 @@
+{
+  "name": "Anti-Scam",
+  "description": "A scam-detection prototype to protect vulnerable populations by analyzing suspicious text and audio.",
+  "requestFramePermissions": ["microphone", "camera"]
+}

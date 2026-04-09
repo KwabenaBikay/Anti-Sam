@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Scan": {
+      "title": "Scan",
+      "description": "A scam detection scan result",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who performed the scan"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "audio"],
+          "description": "The type of scan performed"
+        },
+        "content": {
+          "type": "string",
+          "description": "The text content or a reference to the audio snippet"
+        },
+        "trustScore": {
+          "type": "number",
+          "description": "The calculated trust score (0-100)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["safe", "caution", "danger"],
+          "description": "The safety status based on the score"
+        },
+        "breakdown": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of reasons for the flagged result"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the scan was performed"
+        }
+      },
+      "required": ["userId", "type", "content", "trustScore", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/scans/{scanId}": {
+      "schema": "Scan",
+      "description": "Collection of scam detection scans"
+    }
+  }
+}
