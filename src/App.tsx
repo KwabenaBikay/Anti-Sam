@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, ChangeEvent } from 'react';
 import { auth, signInWithGoogle, logout, db } from './lib/firebase';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { collection, query, where, orderBy, onSnapshot, addDoc } from 'firebase/firestore';
@@ -26,6 +26,9 @@ export default function App() {
   const [isScanning, setIsScanning] = useState(false);
   const [currentResult, setCurrentResult] = useState<AnalysisResult | null>(null);
   const [view, setView] = useState<'dashboard' | 'history'>('dashboard');
+
+  const audioInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -82,19 +85,19 @@ export default function App() {
     }
   };
 
-  const handleAudioScan = async () => {
+  const handleAudioScan = async (file?: File) => {
     if (!user) return;
     setIsScanning(true);
     setCurrentResult(null);
 
     try {
-      const result = await analyzeAudio("voice_note_mock");
+      const result = await analyzeAudio(file ? file.name : "voice_note_mock");
       setCurrentResult(result);
       
       await addDoc(collection(db, 'scans'), {
         userId: user.uid,
         type: 'audio',
-        content: "Suspicious Voice Note",
+        content: file ? `Uploaded: ${file.name}` : "Suspicious Voice Note",
         trustScore: result.trustScore,
         status: result.status,
         breakdown: result.breakdown,
@@ -104,22 +107,23 @@ export default function App() {
       console.error("Scan error:", error);
     } finally {
       setIsScanning(false);
+      if (audioInputRef.current) audioInputRef.current.value = '';
     }
   };
 
-  const handleVideoScan = async () => {
+  const handleVideoScan = async (file?: File) => {
     if (!user) return;
     setIsScanning(true);
     setCurrentResult(null);
 
     try {
-      const result = await analyzeVideo("video_mock");
+      const result = await analyzeVideo(file ? file.name : "video_mock");
       setCurrentResult(result);
       
       await addDoc(collection(db, 'scans'), {
         userId: user.uid,
         type: 'video',
-        content: "Suspicious Video Call/Clip",
+        content: file ? `Uploaded: ${file.name}` : "Suspicious Video Call/Clip",
         trustScore: result.trustScore,
         status: result.status,
         breakdown: result.breakdown,
@@ -129,7 +133,18 @@ export default function App() {
       console.error("Scan error:", error);
     } finally {
       setIsScanning(false);
+      if (videoInputRef.current) videoInputRef.current.value = '';
     }
+  };
+
+  const onAudioFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) handleAudioScan(file);
+  };
+
+  const onVideoFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) handleVideoScan(file);
   };
 
   if (loading) {
@@ -241,8 +256,15 @@ export default function App() {
                           </div>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
-                          <Button variant="outline" className="gap-2" onClick={handleAudioScan} disabled={isScanning}><Mic className="h-4 w-4" />Record Mock</Button>
-                          <Button variant="outline" className="gap-2" onClick={handleAudioScan} disabled={isScanning}><FileAudio className="h-4 w-4" />Upload File</Button>
+                          <Button variant="outline" className="gap-2" onClick={() => handleAudioScan()} disabled={isScanning}><Mic className="h-4 w-4" />Record Mock</Button>
+                          <Button variant="outline" className="gap-2" onClick={() => audioInputRef.current?.click()} disabled={isScanning}><FileAudio className="h-4 w-4" />Upload File</Button>
+                          <input
+                            type="file"
+                            ref={audioInputRef}
+                            className="hidden"
+                            accept="audio/*"
+                            onChange={onAudioFileChange}
+                          />
                         </div>
                         {isScanning && (
                           <div className="space-y-2">
@@ -268,8 +290,15 @@ export default function App() {
                           </div>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
-                          <Button variant="outline" className="gap-2 border-red-200 hover:bg-red-50" onClick={handleVideoScan} disabled={isScanning}><Video className="h-4 w-4 text-red-600" />Scan Call</Button>
-                          <Button variant="outline" className="gap-2 border-red-200 hover:bg-red-50" onClick={handleVideoScan} disabled={isScanning}><FileAudio className="h-4 w-4 text-red-600" />Upload Clip</Button>
+                          <Button variant="outline" className="gap-2 border-red-200 hover:bg-red-50" onClick={() => handleVideoScan()} disabled={isScanning}><Video className="h-4 w-4 text-red-600" />Scan Call</Button>
+                          <Button variant="outline" className="gap-2 border-red-200 hover:bg-red-50" onClick={() => videoInputRef.current?.click()} disabled={isScanning}><FileAudio className="h-4 w-4 text-red-600" />Upload Clip</Button>
+                          <input
+                            type="file"
+                            ref={videoInputRef}
+                            className="hidden"
+                            accept="video/*"
+                            onChange={onVideoFileChange}
+                          />
                         </div>
                         {isScanning && (
                           <div className="space-y-2">
