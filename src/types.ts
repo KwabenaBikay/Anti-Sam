@@ -1,4 +1,4 @@
-export type ScanType = 'text' | 'audio' | 'video';
+export type ScanType = 'text' | 'audio' | 'video' | 'link';
 export type ScanStatus = 'safe' | 'caution' | 'danger';
 
 export interface Scan {

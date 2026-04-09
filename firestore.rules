@@ -14,7 +14,7 @@ service cloud.firestore {
 
     function isValidScan(data) {
       return data.userId is string &&
-             data.type in ['text', 'audio', 'video'] &&
+             data.type in ['text', 'audio', 'video', 'link'] &&
              data.content is string &&
              data.trustScore is number &&
              data.trustScore >= 0 && data.trustScore <= 100 &&

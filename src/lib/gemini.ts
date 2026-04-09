@@ -90,3 +90,37 @@ export async function analyzeVideo(videoName: string): Promise<AnalysisResult> {
   
   return mocks[Math.floor(Math.random() * mocks.length)];
 }
+
+export async function analyzeLink(url: string): Promise<AnalysisResult> {
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: `Analyze the following URL for potential scams, phishing, or malicious content. 
+      URL: "${url}"
+      
+      Provide a trust score (0-100), a status (safe, caution, danger), and a list of specific reasons.`,
+      config: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            trustScore: { type: Type.NUMBER },
+            status: { type: Type.STRING, enum: ["safe", "caution", "danger"] },
+            breakdown: { type: Type.ARRAY, items: { type: Type.STRING } }
+          },
+          required: ["trustScore", "status", "breakdown"]
+        }
+      }
+    });
+
+    const result = JSON.parse(response.text || "{}");
+    return result as AnalysisResult;
+  } catch (error) {
+    console.error("Gemini Link Analysis Error:", error);
+    return {
+      trustScore: 30,
+      status: "caution",
+      breakdown: ["Unable to verify URL safety in real-time.", "Domain age or reputation could not be determined."]
+    };
+  }
+}
