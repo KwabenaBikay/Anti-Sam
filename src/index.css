@@ -1,16 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
+  --font-serif: "Playfair Display", "Georgia", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   body {
-    @apply bg-white text-slate-900 antialiased;
-    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20 L20 30 Q20 40 30 45 Q40 40 40 30 L40 20 Z' fill='%233b82f6' opacity='0.05'/%3E%3Crect x='80' y='25' width='15' height='12' rx='2' fill='%238b5cf6' opacity='0.05'/%3E%3Cpath d='M83 25 V20 Q87.5 15 92 20 V25' fill='none' stroke='%238b5cf6' stroke-width='2' opacity='0.05'/%3E%3Cpath d='M25 80 L30 85 L40 75' fill='none' stroke='%2310b981' stroke-width='3' stroke-linecap='round' opacity='0.05'/%3E%3Cpath d='M70 90 Q85 80 100 90 Q85 100 70 90 Z' fill='%233b82f6' opacity='0.05'/%3E%3Ccircle cx='85' cy='90' r='3' fill='%233b82f6' opacity='0.05'/%3E%3Ccircle cx='50' cy='55' r='2' fill='%238b5cf6' opacity='0.05'/%3E%3Ccircle cx='65' cy='55' r='2' fill='%238b5cf6' opacity='0.05'/%3E%3Cline x1='52' y1='55' x2='63' y2='55' stroke='%238b5cf6' stroke-width='1' opacity='0.05'/%3E%3C/svg%3E");
-    background-repeat: repeat;
+    @apply bg-[#FCFCFC] text-[#1A1A1A] antialiased;
+    background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,0.02) 1px, transparent 0);
+    background-size: 24px 24px;
   }
 }
 
@@ -21,7 +21,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
+    --font-heading: var(--font-serif);
     --font-sans: 'Geist Variable', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -54,36 +54,35 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
-    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-sm: 0.125rem;
+    --radius-md: 0.25rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
 }
 
 :root {
     --background: oklch(1 0 0);
-    --foreground: oklch(0.15 0 0);
+    --foreground: oklch(0.1 0.02 240); /* Very high contrast charcoal/black */
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.15 0 0);
+    --card-foreground: oklch(0.1 0.02 240);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.15 0 0);
-    --primary: oklch(0.6 0.2 250);
+    --popover-foreground: oklch(0.1 0.02 240);
+    --primary: #0F172A; /* Deep Navy */
     --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.95 0 0);
-    --secondary-foreground: oklch(0.15 0 0);
-    --muted: oklch(0.95 0 0);
-    --muted-foreground: oklch(0.4 0 0);
-    --accent: oklch(0.95 0 0);
-    --accent-foreground: oklch(0.15 0 0);
+    --secondary: #3B82F6; /* Electric Blue */
+    --secondary-foreground: oklch(1 0 0);
+    --muted: oklch(0.96 0 0);
+    --muted-foreground: oklch(0.3 0 0);
+    --accent: #3B82F6;
+    --accent-foreground: oklch(1 0 0);
     --destructive: oklch(0.5 0.2 25);
     --border: oklch(0.9 0 0);
     --input: oklch(0.9 0 0);
-    --ring: oklch(0.6 0.2 250);
-    --radius: 0.75rem;
+    --ring: #3B82F6;
+    --radius: 0.25rem;
+    
+    /* Cybersecurity Accents */
+    --tech-blue: #2563EB;
 }
 
 @layer base {
@@ -91,14 +90,21 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground selection:bg-primary/30;
+    @apply bg-background text-foreground selection:bg-blue-600/20;
     }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold tracking-tight text-[#0F172A];
+  }
+  p {
+    @apply text-[#1E293B] leading-relaxed; /* High legibility */
+  }
 }
 
-.glass {
-  @apply bg-white/80 backdrop-blur-xl border border-slate-200 shadow-sm;
+.institutional-shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0,0,0,0.05);
 }
 
-.scan-line {
-  background: linear-gradient(to bottom, transparent, oklch(0.6 0.2 250 / 0.5), transparent);
+.section-label {
+  @apply font-sans text-xs font-black uppercase tracking-[0.25em] text-[#3B82F6] mb-4 block;
 }

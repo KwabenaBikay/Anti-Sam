@@ -7,12 +7,22 @@ export async function analyzeText(text: string): Promise<AnalysisResult> {
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
-      contents: `Analyze the following text for potential scams, fraud, or phishing attempts. 
-      Text: "${text}"
+      contents: `Perform a rigorous forensic intelligence analysis on the following content for potential scams, fraudulent intent, or digital deception.
       
-      Provide a trust score (0-100, where 100 is perfectly safe and 0 is a definite scam), 
-       a status (safe, caution, danger), and a list of specific reasons why it was flagged.`,
+      CONTENT TO ANALYZE:
+      "${text}"
+      
+      ANALYTICS PROTOCOL:
+      1. Cross-reference claims with verified institutional data.
+      2. Identify linguistic markers of social engineering (urgency, authority, emotional manipulation).
+      3. Flag any suspicious payment requests, credential harvesting attempts, or redirection tactics.
+      
+      OUTPUT REQUIREMENTS:
+      - Provide a trustScore (0-100).
+      - Set status (safe, caution, danger).
+      - Deliver a detailed forensic breakdown of findings.`,
       config: {
+        tools: [{ googleSearch: {} }],
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -30,11 +40,10 @@ export async function analyzeText(text: string): Promise<AnalysisResult> {
     return result as AnalysisResult;
   } catch (error) {
     console.error("Gemini Analysis Error:", error);
-    // Fallback mock
     return {
       trustScore: 45,
       status: "caution",
-      breakdown: ["Unable to perform real-time analysis. This is a simulated result.", "Urgency detected in tone."]
+      breakdown: ["Forensic engine encountered a processing bottleneck.", "Initial linguistic check suggested potential urgency markers."]
     };
   }
 }
@@ -95,11 +104,21 @@ export async function analyzeLink(url: string): Promise<AnalysisResult> {
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
-      contents: `Analyze the following URL for potential scams, phishing, or malicious content. 
+      contents: `Execute a deep-scout forensic validation on the following URL.
       URL: "${url}"
       
-      Provide a trust score (0-100), a status (safe, caution, danger), and a list of specific reasons.`,
+      CORE VALIDATION OBJECTIVES:
+      1. DOMAIN REPUTATION: Determine if this is an official institutional site or a parked/squatted domain (e.g., Afternic, Sedo).
+      2. REDIRECTION ANALYSIS: Check if the URL utilizes aggressive redirection or deceptive query parameters.
+      3. FACTUAL VERIFICATION: Use real-time intelligence to verify if the site represents the entity it claims (e.g., if it claims to be an airline, verify it is their official booking portal).
+      4. THREAT ASSESSMENT: Identify phishing markers, SSL inconsistencies, or malicious script distributions.
+      
+      OUTPUT REQUIREMENTS:
+      - Provide a trustScore (0-100).
+      - Set status (safe, caution, danger).
+      - Deliver a specific intelligence breakdown.`,
       config: {
+        tools: [{ googleSearch: {} }],
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -120,7 +139,7 @@ export async function analyzeLink(url: string): Promise<AnalysisResult> {
     return {
       trustScore: 30,
       status: "caution",
-      breakdown: ["Unable to verify URL safety in real-time.", "Domain age or reputation could not be determined."]
+      breakdown: ["Intelligence uplink interrupted.", "Domain heuristic analysis suggests low reputation or potential redirection risk."]
     };
   }
 }

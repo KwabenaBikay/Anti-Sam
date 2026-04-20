@@ -1,5 +1,5 @@
 {
   "name": "Anti-Scam",
-  "description": "A scam-detection prototype to protect vulnerable populations by analyzing suspicious text and audio.",
+  "description": "An institutional-grade forensic tool for detecting AI-driven fraud and deepfakes, inspired by high-trust governmental safety interfaces.",
   "requestFramePermissions": ["microphone", "camera"]
 }
